@@ -47,3 +47,17 @@ jobs:
         with:
           name: AdBlocker-APK
           path: AdBlocker.apk
+
+      - name: Publish GitHub Release with APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.0"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" AdBlocker.apk --clobber
+          else
+            gh release create "$TAG" AdBlocker.apk \
+              --target "${{ github.sha }}" \
+              --title "حاجب الإعلانات $TAG" \
+              --notes "تطبيق أندرويد حاجب الإعلانات بلغة Java باستخدام Local VPN (VpnService) بدون روت. حمّل ملف AdBlocker.apk أدناه للتثبيت المباشر على Android 7.0 حتى Android 15."
+          fi
