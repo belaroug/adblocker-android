@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">حاجب الإعلانات</string>
+    <string name="status_on">الحماية مفعّلة</string>
+    <string name="status_off">الحماية متوقفة</string>
+    <string name="status_connecting">جارٍ الاتصال...</string>
+    <string name="blocked_today">المحظورة اليوم</string>
+    <string name="total_today">إجمالي الطلبات</string>
+    <string name="block_rate">نسبة الحجب</string>
+    <string name="nav_stats">الإحصائيات</string>
+    <string name="nav_blocklist">القوائم والاستثناءات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="notif_channel_name">حالة حاجب الإعلانات</string>
+    <string name="notif_action_stop">إيقاف</string>
+    <string name="notif_action_open">فتح التطبيق</string>
+</resources>

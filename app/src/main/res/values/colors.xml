@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1565C0</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="accent">#00897B</color>
+
+    <color name="vpn_active">#2E7D32</color>
+    <color name="vpn_active_soft">#E8F5E9</color>
+    <color name="vpn_inactive">#546E7A</color>
+    <color name="vpn_inactive_soft">#ECEFF1</color>
+
+    <color name="danger">#C62828</color>
+    <color name="danger_soft">#FFEBEE</color>
+
+    <color name="bg_screen">#F5F7FA</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="text_primary">#1A202C</color>
+    <color name="text_secondary">#5F6B7A</color>
+    <color name="divider">#E2E8F0</color>
+    <color name="chart_bar">#1565C0</color>
+    <color name="chart_grid">#CBD5E1</color>
+</resources>
