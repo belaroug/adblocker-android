@@ -10,8 +10,8 @@ android {
         applicationId "com.adblocker.app"
         minSdk 24
         targetSdk 34
-        versionCode 2
-        versionName "1.0.1"
+        versionCode 3
+        versionName "1.0.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += ['ar', 'en']
@@ -19,13 +19,23 @@ android {
 
     signingConfigs {
         release {
-            def ksPath = System.getenv("RELEASE_KEYSTORE_PATH")
-            if (ksPath != null && !ksPath.isEmpty()) {
-                storeFile file(ksPath)
-                storePassword System.getenv("KEYSTORE_PASSWORD")
-                keyAlias System.getenv("KEY_ALIAS")
-                keyPassword System.getenv("KEY_PASSWORD")
+            def ksProps = new Properties()
+            def ksPropsFile = rootProject.file("keystore.properties")
+            if (ksPropsFile.exists()) {
+                ksPropsFile.withInputStream { ksProps.load(it) }
             }
+
+            def ksPath = System.getenv("RELEASE_KEYSTORE_PATH") ?: (ksProps.getProperty("storeFile") ? "app/${ksProps.getProperty('storeFile')}" : "app/abouayoub_release.jks")
+            def resolvedKs = rootProject.file(ksPath)
+            if (!resolvedKs.exists()) {
+                resolvedKs = file("abouayoub_release.jks")
+            }
+
+            storeFile resolvedKs
+            storePassword System.getenv("KEYSTORE_PASSWORD") ?: ksProps.getProperty("storePassword")
+            keyAlias System.getenv("KEY_ALIAS") ?: ksProps.getProperty("keyAlias")
+            keyPassword System.getenv("KEY_PASSWORD") ?: ksProps.getProperty("keyPassword")
+
             enableV1Signing true
             enableV2Signing true
             enableV3Signing true
@@ -36,8 +46,7 @@ android {
         release {
             minifyEnabled true
             shrinkResources true
-            def ksPath = System.getenv("RELEASE_KEYSTORE_PATH")
-            signingConfig (ksPath != null && !ksPath.isEmpty() ? signingConfigs.release : signingConfigs.debug)
+            signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
